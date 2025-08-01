@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { 
@@ -148,7 +147,7 @@ export default function Header() {
                     className="h-16 w-auto mx-auto mb-2" 
                   />
                 </div>
-                
+
                 {[
                   { label: 'Home', href: '#home' },
                   { label: 'Services', href: '#services' },

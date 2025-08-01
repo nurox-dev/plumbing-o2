@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -11,7 +10,8 @@ import {
   Home, 
   Building, 
   Sparkles,
-  ArrowRight
+  ArrowRight,
+  Phone
 } from "lucide-react";
 
 // Import service images
@@ -142,7 +142,7 @@ export default function Services() {
           {services.map((service, index) => {
             const IconComponent = service.icon;
             const isVisible = visibleCards.includes(index);
-            
+
             return (
               <Card 
                 key={index}
@@ -159,12 +159,12 @@ export default function Services() {
                     className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  
+
                   {/* Badge */}
                   <Badge className={`absolute top-4 left-4 bg-gradient-to-r ${service.color} text-white border-0 text-xs font-bold px-3 py-1 rounded-full shadow-medium`}>
                     {service.badge}
                   </Badge>
-                  
+
                   {/* Icon */}
                   <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-medium group-hover:animate-glow">
                     <IconComponent className="h-5 w-5 text-o2-primary group-hover:scale-110 transition-transform duration-300" />
@@ -178,7 +178,7 @@ export default function Services() {
                   <p className="text-o2-gray leading-relaxed mb-4 text-sm">
                     {service.description}
                   </p>
-                  
+
                   <Button 
                     variant="ghost" 
                     className="p-0 h-auto text-o2-primary hover:text-o2-secondary font-semibold group-hover:translate-x-2 transition-all duration-300"

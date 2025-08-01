@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -37,10 +36,10 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          
+
           {/* Left Column - Content */}
           <div className="text-center lg:text-left space-y-8">
-            
+
             {/* Badge */}
             <div className="animate-in slide-in-from-bottom-4 duration-700">
               <Badge className="bg-o2-primary/20 text-o2-primary border-o2-primary/30 px-4 py-2 text-sm font-semibold">
@@ -76,7 +75,7 @@ export default function Hero() {
                 Call Now: (555) 123-PIPE
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Button>
-              
+
               <Button 
                 variant="outline" 
                 size="lg" 
@@ -102,7 +101,7 @@ export default function Hero() {
 
           {/* Right Column - Hero Image & Stats */}
           <div className="relative animate-in slide-in-from-right duration-1000 delay-300">
-            
+
             {/* Main Hero Image */}
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-r from-o2-primary/30 to-o2-secondary/30 rounded-2xl blur-xl"></div>
@@ -114,7 +113,7 @@ export default function Hero() {
                     className="w-full h-[600px] object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                  
+
                   {/* Floating Stats Card */}
                   <div className="absolute bottom-6 left-6 right-6">
                     <Card className="glass-card">
@@ -140,7 +139,7 @@ export default function Hero() {
                 <Shield className="h-8 w-8 text-o2-primary" />
               </div>
             </div>
-            
+
             <div className="absolute -bottom-4 -left-4 animate-float animation-delay-2000">
               <div className="glass-card p-4 rounded-full">
                 <Award className="h-8 w-8 text-o2-secondary" />

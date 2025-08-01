@@ -1,4 +1,3 @@
-
 import { 
   Phone, 
   Mail, 
@@ -50,7 +49,7 @@ export default function Footer() {
       <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-o2-secondary/5 rounded-full blur-3xl"></div>
 
       <div className="relative z-10">
-        
+
         {/* Emergency Banner */}
         <div className="bg-gradient-primary py-6">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -79,7 +78,7 @@ export default function Footer() {
         <div className="py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-8">
-              
+
               {/* Company Info */}
               <div className="space-y-6">
                 <div className="flex items-center space-x-3 mb-6">
@@ -93,7 +92,7 @@ export default function Footer() {
                     <p className="text-sm text-o2-gray">Premium Solutions</p>
                   </div>
                 </div>
-                
+
                 <p className="text-o2-gray leading-relaxed">
                   Your trusted plumbing experts providing premium solutions with cutting-edge technology 
                   and unmatched expertise since 2008.

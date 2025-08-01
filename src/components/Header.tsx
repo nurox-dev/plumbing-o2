@@ -67,7 +67,7 @@ export default function Header() {
             />
             <div>
               <h1 className="text-2xl font-bold text-gradient">Plumbing O2</h1>
-              <p className="text-xs text-o2-gray">Premium Plumbing Solutions</p>
+              <p className="text-xs text-o2-gray">Professional Plumbing Solutions</p>
             </div>
           </div>
 
@@ -93,7 +93,7 @@ export default function Header() {
           {/* CTA Button & Mobile Menu Toggle */}
           <div className="flex items-center space-x-4">
             <Button 
-              className="hidden sm:flex btn-premium text-white px-6 py-2 hover:scale-105 transition-all duration-300"
+              className="hidden sm:flex btn-professional text-white px-6 py-2 hover:scale-105 transition-all duration-300"
             >
               <Phone className="mr-2 h-4 w-4" />
               Call Now
@@ -133,7 +133,7 @@ export default function Header() {
                 </a>
               ))}
               <Button 
-                className="btn-premium text-white mt-4"
+                className="btn-professional text-white mt-4"
                 onClick={() => setIsMenuOpen(false)}
               >
                 <Phone className="mr-2 h-4 w-4" />

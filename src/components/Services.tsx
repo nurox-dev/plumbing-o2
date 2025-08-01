@@ -139,18 +139,18 @@ export default function Services() {
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-20">
-          <Badge className="mb-6 bg-gradient-primary text-white border-0 px-6 py-2 text-sm font-semibold rounded-full animate-glow">
-            🚀 Advanced O2 Technology
+          <Badge className="mb-6 bg-o2-primary text-white border-0 px-6 py-2 text-sm font-semibold rounded-full">
+            ⚡ Professional O2 Technology
           </Badge>
           <h2 className="text-4xl md:text-6xl font-black text-o2-dark mb-6 animate-slide-up dark:text-white">
-            Revolutionary Plumbing
+            Professional Plumbing
             <span className="block bg-gradient-to-r from-o2-primary to-o2-secondary bg-clip-text text-transparent dark:from-o2-primary dark:to-o2-secondary">
               O2 Solutions
             </span>
           </h2>
           <p className="text-xl text-o2-gray max-w-4xl mx-auto leading-relaxed animate-slide-up dark:text-o2-light" style={{ animationDelay: '0.2s' }}>
-            Experience the future of plumbing with our oxygen-enhanced technology. 
-            Faster, cleaner, and more efficient solutions for modern homes and businesses.
+            Experience reliable plumbing with our oxygen-enhanced technology. 
+            Efficient, clean, and dependable solutions for modern homes and businesses.
           </p>
         </div>
 
@@ -211,19 +211,19 @@ export default function Services() {
 
         {/* Call to Action */}
         <div className="text-center mt-20">
-          <Card className="bg-gradient-primary text-white border-0 shadow-strong rounded-3xl overflow-hidden max-w-4xl mx-auto dark:bg-o2-dark-card dark:shadow-none dark:border dark:border-o2-border">
+          <Card className="bg-o2-primary text-white border-0 shadow-medium rounded-3xl overflow-hidden max-w-4xl mx-auto dark:bg-o2-dark-card dark:shadow-none dark:border dark:border-o2-border">
             <CardContent className="p-12">
               <div className="flex items-center justify-center mb-6">
-                <div className="bg-white/20 p-4 rounded-full animate-glow">
+                <div className="bg-white/20 p-4 rounded-full">
                   <Zap className="h-8 w-8" />
                 </div>
               </div>
               <h3 className="text-3xl font-bold mb-4 dark:text-white">
-                Ready for O2-Powered Plumbing?
+                Need Professional Plumbing Service?
               </h3>
               <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto dark:text-o2-gray-light">
-                Transform your plumbing experience with our revolutionary oxygen technology. 
-                Get instant quotes and emergency service.
+                Get reliable plumbing solutions with our professional O2 technology. 
+                Fast quotes and 24/7 emergency service available.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button 

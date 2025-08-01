@@ -26,6 +26,23 @@ import commercialImage from "@/assets/commercial-plumbing.jpg";
 
 export default function Services() {
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    // Check local storage for dark mode preference on initial load
+    const storedDarkMode = localStorage.getItem('darkMode');
+    if (storedDarkMode === 'enabled') {
+      setIsDarkMode(true);
+      document.documentElement.classList.add('dark'); // Enable dark mode on document
+    }
+
+    // Add or remove 'dark' class based on isDarkMode state
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [isDarkMode]);
 
   const services = [
     {
@@ -114,10 +131,10 @@ export default function Services() {
   }, []);
 
   return (
-    <section id="services" className="py-24 bg-gradient-to-br from-o2-light to-white relative overflow-hidden">
+    <section id="services" className="py-24 bg-gradient-to-br from-o2-light to-white relative overflow-hidden dark:bg-gradient-to-br dark:from-o2-dark-secondary dark:to-o2-dark-primary">
       {/* Background Elements */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-o2-primary/5 rounded-full -translate-x-48 -translate-y-48 blur-3xl"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-o2-secondary/5 rounded-full translate-x-48 translate-y-48 blur-3xl"></div>
+      <div className="absolute top-0 left-0 w-96 h-96 bg-o2-primary/5 rounded-full -translate-x-48 -translate-y-48 blur-3xl dark:bg-o2-primary/10"></div>
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-o2-secondary/5 rounded-full translate-x-48 translate-y-48 blur-3xl dark:bg-o2-secondary/10"></div>
 
       <div className="container mx-auto px-4">
         {/* Header */}
@@ -125,13 +142,13 @@ export default function Services() {
           <Badge className="mb-6 bg-gradient-primary text-white border-0 px-6 py-2 text-sm font-semibold rounded-full animate-glow">
             🚀 Advanced O2 Technology
           </Badge>
-          <h2 className="text-4xl md:text-6xl font-black text-o2-dark mb-6 animate-slide-up">
+          <h2 className="text-4xl md:text-6xl font-black text-o2-dark mb-6 animate-slide-up dark:text-white">
             Revolutionary Plumbing
-            <span className="block bg-gradient-to-r from-o2-primary to-o2-secondary bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-o2-primary to-o2-secondary bg-clip-text text-transparent dark:from-o2-primary dark:to-o2-secondary">
               O2 Solutions
             </span>
           </h2>
-          <p className="text-xl text-o2-gray max-w-4xl mx-auto leading-relaxed animate-slide-up" style={{ animationDelay: '0.2s' }}>
+          <p className="text-xl text-o2-gray max-w-4xl mx-auto leading-relaxed animate-slide-up dark:text-o2-light" style={{ animationDelay: '0.2s' }}>
             Experience the future of plumbing with our oxygen-enhanced technology. 
             Faster, cleaner, and more efficient solutions for modern homes and businesses.
           </p>
@@ -147,7 +164,7 @@ export default function Services() {
               <Card 
                 key={index}
                 data-index={index}
-                className={`service-card group cursor-pointer border-0 shadow-soft hover:shadow-strong transition-all duration-500 hover:-translate-y-3 bg-white overflow-hidden rounded-3xl ${
+                className={`service-card group cursor-pointer border-0 shadow-soft hover:shadow-strong transition-all duration-500 hover:-translate-y-3 bg-white overflow-hidden rounded-3xl dark:bg-o2-dark-card dark:shadow-none dark:border dark:border-o2-border ${
                   isVisible ? 'animate-slide-up' : 'opacity-0'
                 }`}
                 style={{ animationDelay: `${index * 0.1}s` }}
@@ -166,22 +183,22 @@ export default function Services() {
                   </Badge>
 
                   {/* Icon */}
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-medium group-hover:animate-glow">
+                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-medium group-hover:animate-glow dark:bg-o2-dark-secondary/80">
                     <IconComponent className="h-5 w-5 text-o2-primary group-hover:scale-110 transition-transform duration-300" />
                   </div>
                 </div>
 
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-bold text-o2-dark mb-3 group-hover:text-o2-primary transition-colors duration-300">
+                  <h3 className="text-xl font-bold text-o2-dark mb-3 group-hover:text-o2-primary transition-colors duration-300 dark:text-o2-light">
                     {service.title}
                   </h3>
-                  <p className="text-o2-gray leading-relaxed mb-4 text-sm">
+                  <p className="text-o2-gray leading-relaxed mb-4 text-sm dark:text-o2-gray-light">
                     {service.description}
                   </p>
 
                   <Button 
                     variant="ghost" 
-                    className="p-0 h-auto text-o2-primary hover:text-o2-secondary font-semibold group-hover:translate-x-2 transition-all duration-300"
+                    className="p-0 h-auto text-o2-primary hover:text-o2-secondary font-semibold group-hover:translate-x-2 transition-all duration-300 dark:text-o2-primary dark:hover:text-o2-secondary"
                   >
                     Learn More
                     <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
@@ -194,24 +211,24 @@ export default function Services() {
 
         {/* Call to Action */}
         <div className="text-center mt-20">
-          <Card className="bg-gradient-primary text-white border-0 shadow-strong rounded-3xl overflow-hidden max-w-4xl mx-auto">
+          <Card className="bg-gradient-primary text-white border-0 shadow-strong rounded-3xl overflow-hidden max-w-4xl mx-auto dark:bg-o2-dark-card dark:shadow-none dark:border dark:border-o2-border">
             <CardContent className="p-12">
               <div className="flex items-center justify-center mb-6">
                 <div className="bg-white/20 p-4 rounded-full animate-glow">
                   <Zap className="h-8 w-8" />
                 </div>
               </div>
-              <h3 className="text-3xl font-bold mb-4">
+              <h3 className="text-3xl font-bold mb-4 dark:text-white">
                 Ready for O2-Powered Plumbing?
               </h3>
-              <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
+              <p className="text-xl opacity-90 mb-8 max-w-2xl mx-auto dark:text-o2-gray-light">
                 Transform your plumbing experience with our revolutionary oxygen technology. 
                 Get instant quotes and emergency service.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button 
                   size="lg"
-                  className="bg-white text-o2-primary hover:bg-gray-100 font-bold px-8 py-4 rounded-2xl shadow-medium hover:shadow-strong transition-all duration-300 hover:scale-105"
+                  className="bg-white text-o2-primary hover:bg-gray-100 font-bold px-8 py-4 rounded-2xl shadow-medium hover:shadow-strong transition-all duration-300 hover:scale-105 dark:bg-o2-light dark:text-o2-dark dark:hover:bg-o2-secondary dark:hover:text-o2-light"
                 >
                   <Phone className="mr-2 h-5 w-5" />
                   Call (555) O2-PLUMB
@@ -219,7 +236,7 @@ export default function Services() {
                 <Button 
                   size="lg"
                   variant="outline"
-                  className="border-white/30 text-white hover:bg-white/10 font-semibold px-8 py-4 rounded-2xl transition-all duration-300 hover:scale-105"
+                  className="border-white/30 text-white hover:bg-white/10 font-semibold px-8 py-4 rounded-2xl transition-all duration-300 hover:scale-105 dark:border-o2-border dark:text-o2-light dark:hover:bg-o2-dark-secondary"
                 >
                   Get Free Quote
                 </Button>

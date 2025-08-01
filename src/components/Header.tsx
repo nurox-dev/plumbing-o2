@@ -66,8 +66,8 @@ export default function Header() {
               className="h-12 w-auto"
             />
             <div>
-              <h1 className="text-2xl font-bold text-gradient">Plumbing O2</h1>
-              <p className="text-xs text-o2-gray">Professional Plumbing Solutions</p>
+              <h3 className="text-2xl font-bold text-gradient">Plumbing O2</h3>
+              <p className="text-sm text-o2-gray">Professional Services</p>
             </div>
           </div>
 

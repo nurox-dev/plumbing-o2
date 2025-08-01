@@ -140,7 +140,7 @@ export default function Services() {
         {/* Header */}
         <div className="text-center mb-20">
           <Badge className="mb-6 bg-o2-primary text-white border-0 px-6 py-2 text-sm font-semibold rounded-full">
-            ⚡ Professional O2 Technology
+            ⚡ Professional Plumbing Services
           </Badge>
           <h2 className="text-4xl md:text-6xl font-black text-o2-dark mb-6 animate-slide-up dark:text-white">
             Professional Plumbing
@@ -148,8 +148,8 @@ export default function Services() {
               O2 Solutions
             </span>
           </h2>
-          <p className="text-xl text-o2-gray max-w-4xl mx-auto leading-relaxed animate-slide-up dark:text-o2-light" style={{ animationDelay: '0.2s' }}>
-            Experience reliable plumbing with our oxygen-enhanced technology. 
+          <p className="text-xl text-o2-light/90 max-w-4xl mx-auto leading-relaxed animate-slide-up" style={{ animationDelay: '0.2s' }}>
+            Experience reliable plumbing with our advanced techniques and quality materials. 
             Efficient, clean, and dependable solutions for modern homes and businesses.
           </p>
         </div>

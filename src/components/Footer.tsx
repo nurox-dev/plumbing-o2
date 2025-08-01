@@ -89,13 +89,13 @@ export default function Footer() {
                   />
                   <div>
                     <h3 className="text-2xl font-bold text-gradient">Plumbing O2</h3>
-                    <p className="text-sm text-o2-gray">Premium Solutions</p>
+                    <p className="text-sm text-o2-gray">Professional Solutions</p>
                   </div>
                 </div>
 
                 <p className="text-o2-gray leading-relaxed">
-                  Your trusted plumbing experts providing premium solutions with cutting-edge technology 
-                  and unmatched expertise since 2008.
+                  Your trusted plumbing experts providing professional solutions with reliable technology 
+                  and expert craftsmanship since 2008.
                 </p>
 
                 {/* Trust Badges */}

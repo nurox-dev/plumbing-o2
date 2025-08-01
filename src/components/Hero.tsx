@@ -44,7 +44,7 @@ export default function Hero() {
             <div className="animate-in slide-in-from-bottom-4 duration-700">
               <Badge className="bg-o2-primary/20 text-o2-primary border-o2-primary/30 px-4 py-2 text-sm font-semibold">
                 <Star className="mr-2 h-4 w-4 fill-current" />
-                Premium Plumbing Solutions
+                Professional Plumbing Solutions
               </Badge>
             </div>
 
@@ -60,8 +60,8 @@ export default function Hero() {
             </div>
 
             {/* Subheading */}
-            <p className="text-xl text-o2-gray leading-relaxed max-w-2xl animate-in slide-in-from-bottom-8 duration-1000 delay-400">
-              Professional plumbing services with cutting-edge technology and unmatched expertise. 
+            <p className="text-xl text-o2-light/90 leading-relaxed max-w-2xl animate-in slide-in-from-bottom-8 duration-1000 delay-400">
+              Professional plumbing services with reliable technology and expert craftsmanship. 
               Available 24/7 for all your emergency repairs and installations.
             </p>
 

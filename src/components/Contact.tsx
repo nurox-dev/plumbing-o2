@@ -3,9 +3,56 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from "lucide-react";
+import { useState } from "react";
+import { useToast } from "@/components/ui/use-toast";
 
 const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    service: '',
+    message: '',
+    emergency: false
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const { toast } = useToast();
+
+  const handleInputChange = (field: string, value: string | boolean) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    // Simulate form submission
+    await new Promise(resolve => setTimeout(resolve, 2000));
+
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+
+    toast({
+      title: "Message Sent!",
+      description: "We'll get back to you within 24 hours.",
+    });
+
+    // Reset form after 3 seconds
+    setTimeout(() => {
+      setIsSubmitted(false);
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        service: '',
+        message: '',
+        emergency: false
+      });
+    }, 3000);
+  };
+
   const contactInfo = [
     {
       icon: Phone,
@@ -64,43 +111,63 @@ const Contact = () => {
               <h3 className="text-2xl font-bold text-plumbing-dark mb-6">
                 Request a Service Call
               </h3>
-              
-              <form className="space-y-6">
+
+              <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-semibold text-plumbing-dark mb-2">
                       First Name *
                     </label>
-                    <Input placeholder="Enter your first name" required className="bg-white border-gray-300 text-plumbing-dark font-semibold" />
+                    <Input 
+                      placeholder="Enter your first name" 
+                      required 
+                      value={formData.name}
+                      onChange={(e) => handleInputChange('name', e.target.value)}
+                      className="bg-white border-gray-300 text-plumbing-dark font-semibold" />
                   </div>
                   <div>
                     <label className="block text-sm font-semibold text-plumbing-dark mb-2">
                       Last Name *
                     </label>
-                    <Input placeholder="Enter your last name" required className="bg-white border-gray-300 text-plumbing-dark font-semibold" />
+                    <Input 
+                      placeholder="Enter your last name" 
+                      required 
+                      className="bg-white border-gray-300 text-plumbing-dark font-semibold"
+                    />
                   </div>
                 </div>
-                
+
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-semibold text-plumbing-dark mb-2">
                       Phone Number *
                     </label>
-                    <Input type="tel" placeholder="(555) 123-4567" required className="bg-white border-gray-300 text-plumbing-dark font-semibold" />
+                    <Input 
+                      type="tel" 
+                      placeholder="(555) 123-4567" 
+                      required 
+                      value={formData.phone}
+                      onChange={(e) => handleInputChange('phone', e.target.value)}
+                      className="bg-white border-gray-300 text-plumbing-dark font-semibold" />
                   </div>
                   <div>
                     <label className="block text-sm font-semibold text-plumbing-dark mb-2">
                       Email Address
                     </label>
-                    <Input type="email" placeholder="your@email.com" className="bg-white border-gray-300 text-plumbing-dark font-semibold" />
+                    <Input 
+                      type="email" 
+                      placeholder="your@email.com" 
+                      value={formData.email}
+                      onChange={(e) => handleInputChange('email', e.target.value)}
+                      className="bg-white border-gray-300 text-plumbing-dark font-semibold" />
                   </div>
                 </div>
-                
+
                 <div>
                   <label className="block text-sm font-semibold text-plumbing-dark mb-2">
                     Service Needed *
                   </label>
-                  <Select>
+                  <Select value={formData.service} onValueChange={(value) => handleInputChange('service', value)}>
                     <SelectTrigger className="bg-white border-gray-300 text-plumbing-dark font-semibold">
                       <SelectValue placeholder="Select a service" />
                     </SelectTrigger>
@@ -113,29 +180,46 @@ const Contact = () => {
                     </SelectContent>
                   </Select>
                 </div>
-                
+
                 <div>
                   <label className="block text-sm font-semibold text-plumbing-dark mb-2">
                     Address
                   </label>
                   <Input placeholder="Enter your address" className="bg-white border-gray-300 text-plumbing-dark font-semibold" />
                 </div>
-                
+
                 <div>
                   <label className="block text-sm font-semibold text-plumbing-dark mb-2">
                     Describe Your Plumbing Issue
                   </label>
                   <Textarea 
                     placeholder="Please describe your plumbing issue in detail..." 
+                    value={formData.message}
+                    onChange={(e) => handleInputChange('message', e.target.value)}
                     className="bg-white border-gray-300 text-plumbing-dark font-semibold min-h-[120px]"
                   />
                 </div>
-                
+
                 <Button 
                   type="submit" 
+                  disabled={isSubmitting || isSubmitted}
                   className="w-full bg-plumbing-red hover:bg-plumbing-red/90 text-white px-8 py-3 text-lg rounded-lg transition-all duration-300 hover:shadow-hover"
                 >
-                  Request Service Call
+                  {isSubmitting ? (
+                    <>
+                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+                      Sending...
+                    </>
+                  ) : isSubmitted ? (
+                    <>
+                      <CheckCircle className="mr-2 h-5 w-5" />
+                      Message Sent!
+                    </>
+                  ) : (
+                    <>
+                      Request Service Call
+                    </>
+                  )}
                 </Button>
               </form>
             </CardContent>

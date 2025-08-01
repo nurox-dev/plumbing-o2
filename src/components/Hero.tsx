@@ -1,56 +1,83 @@
 import { Button } from "@/components/ui/button";
-import heroPlumber from "@/assets/hero-plumber.jpg";
-const Hero = () => {
-  return <section id="home" className="bg-plumbing-dark text-white py-20 lg:py-32">
-      <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Content */}
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <p className="text-lg font-medium opacity-90">
-                Expert Plumbing Solutions, On Time, Every Time
-              </p>
-              <h1 className="text-4xl lg:text-6xl font-bold leading-tight">
-                Your Trusted Local Plumber for{" "}
-                <span className="text-plumbing-red text-slate-50">Fast, Reliable Service</span>
-              </h1>
-              <p className="text-lg lg:text-xl opacity-90 max-w-2xl">
-                At Nurox Plumbing, we provide top-notch plumbing services across your local area. 
-                Whether it's a leaky faucet, clogged drain, or a complete system installation, 
-                our licensed and experienced plumbers are here to handle it all.
-              </p>
-            </div>
-            
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="bg-plumbing-red hover:bg-plumbing-red/90 text-white px-8 py-3 text-lg rounded-lg transition-all duration-300 hover:shadow-hover">
-                Book an Appointment
-              </Button>
-              <Button size="lg" variant="outline" className="border-white text-black !hover:text-black hover:bg-white px-8 py-3 text-lg rounded-lg transition-all duration-300">
-                Call Now: (555) 123-4567
-              </Button>
-            </div>
-          </div>
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Phone, Award, Clock, Shield } from "lucide-react";
+import heroImage from "@/assets/hero-plumber.jpg";
 
-          {/* Hero Image */}
-          <div className="relative">
-            <div className="relative overflow-hidden rounded-2xl shadow-hover">
-              <img src={heroPlumber} alt="Professional Nurox plumber providing expert service" className="w-full h-[500px] lg:h-[600px] object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-            </div>
-            
-            {/* Floating Stats */}
-            <div className="absolute -bottom-6 -left-6 bg-plumbing-dark text-white p-6 rounded-xl shadow-card">
-              <div className="text-3xl font-bold text-plumbing-blue">25+</div>
-              <div className="text-sm font-medium">Years Experience</div>
-            </div>
-            
-            <div className="absolute -top-6 -right-6 bg-plumbing-red text-white p-6 rounded-xl shadow-card">
-              <div className="text-3xl font-bold">24/7</div>
-              <div className="text-sm font-medium">Emergency Service</div>
-            </div>
-          </div>
+export default function Hero() {
+  return (
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Background Image with Overlay */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat animate-in fade-in-0 duration-1000"
+        style={{ backgroundImage: `url(${heroImage})` }}
+      >
+        <div className="absolute inset-0 bg-black/60"></div>
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 container mx-auto px-4 text-center text-white">
+        <Badge 
+          variant="secondary" 
+          className="mb-4 bg-blue-600 text-white hover:bg-blue-700 animate-in slide-in-from-top-5 duration-700 delay-300 hover:scale-105 transition-transform"
+        >
+          Licensed & Insured Plumbers
+        </Badge>
+
+        <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight animate-in slide-in-from-bottom-8 duration-1000 delay-500">
+          Expert Plumbing Services
+          <span className="block text-blue-400 animate-in slide-in-from-bottom-8 duration-1000 delay-700">You Can Trust</span>
+        </h1>
+
+        <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto text-gray-200 animate-in fade-in-0 duration-1000 delay-1000">
+          Professional plumbing solutions for your home and business. 
+          Available 24/7 for emergency repairs.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 animate-in slide-in-from-bottom-8 duration-1000 delay-1300">
+          <Button 
+            size="lg" 
+            className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-3 hover:scale-105 transition-all duration-300 hover:shadow-xl"
+          >
+            <Phone className="mr-2 h-5 w-5 animate-pulse" />
+            Call Now: (555) 123-PIPE
+          </Button>
+          <Button 
+            variant="outline" 
+            size="lg" 
+            className="text-lg px-8 py-3 border-white text-white hover:bg-white hover:text-black hover:scale-105 transition-all duration-300"
+          >
+            Get Free Quote
+          </Button>
+        </div>
+
+        {/* Feature Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <Card className="bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 hover:shadow-xl animate-in slide-in-from-left-8 duration-1000 delay-1500 group">
+            <CardContent className="p-6 text-center">
+              <Clock className="h-12 w-12 text-blue-400 mx-auto mb-4 group-hover:scale-110 transition-transform duration-300" />
+              <h3 className="text-xl font-semibold mb-2">24/7 Emergency</h3>
+              <p className="text-gray-200">Round-the-clock service for urgent plumbing issues</p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 hover:shadow-xl animate-in slide-in-from-bottom-8 duration-1000 delay-1700 group">
+            <CardContent className="p-6 text-center">
+              <Award className="h-12 w-12 text-blue-400 mx-auto mb-4 group-hover:scale-110 transition-transform duration-300" />
+              <h3 className="text-xl font-semibold mb-2">Licensed Experts</h3>
+              <p className="text-gray-200">Certified professionals with years of experience</p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105 hover:shadow-xl animate-in slide-in-from-right-8 duration-1000 delay-1900 group">
+            <CardContent className="p-6 text-center">
+              <Shield className="h-12 w-12 text-blue-400 mx-auto mb-4 group-hover:scale-110 transition-transform duration-300" />
+              <h3 className="text-xl font-semibold mb-2">Guaranteed Work</h3>
+              <p className="text-gray-200">100% satisfaction guarantee on all services</p>
+            </CardContent>
+          </Card>
         </div>
       </div>
-    </section>;
-};
-export default Hero;
+    </section>
+  );
+}

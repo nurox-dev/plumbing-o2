@@ -50,25 +50,13 @@ export default function Header() {
         }`}>
           {/* Logo */}
           <div className="flex items-center space-x-2 group cursor-pointer">
-            <div className={`flex items-center justify-center bg-blue-600 rounded-lg transition-all duration-300 group-hover:bg-blue-700 group-hover:scale-110 group-hover:rotate-12 ${
-              scrolled ? 'w-8 h-8' : 'w-10 h-10'
-            }`}>
-              <Wrench className={`text-white transition-all duration-300 ${
-                scrolled ? 'h-4 w-4' : 'h-6 w-6'
-              }`} />
-            </div>
-            <div>
-              <h1 className={`font-bold text-gray-900 transition-all duration-300 group-hover:text-blue-600 ${
-                scrolled ? 'text-lg' : 'text-xl'
-              }`}>
-                NuroX Plumbing
-              </h1>
-              <p className={`text-gray-500 transition-all duration-300 ${
-                scrolled ? 'text-xs' : 'text-xs'
-              }`}>
-                Professional Service
-              </p>
-            </div>
+            <img 
+              src={`${import.meta.env.BASE_URL}nurox-logo.svg`} 
+              alt="Nurox Plumbing Logo" 
+              className={`transition-all duration-300 group-hover:scale-110 ${
+                scrolled ? 'h-10 w-auto' : 'h-12 w-auto'
+              }`} 
+            />
           </div>
 
           {/* Desktop Navigation */}

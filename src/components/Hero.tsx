@@ -34,20 +34,13 @@ export default function Hero() {
           Available 24/7 for emergency repairs.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 animate-in slide-in-from-bottom-8 duration-1000 delay-1300">
+        <div className="flex justify-center mb-12 animate-in slide-in-from-bottom-8 duration-1000 delay-1300">
           <Button 
             size="lg" 
             className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-3 hover:scale-105 transition-all duration-300 hover:shadow-xl"
           >
             <Phone className="mr-2 h-5 w-5 animate-pulse" />
             Call Now: (555) 123-PIPE
-          </Button>
-          <Button 
-            variant="outline" 
-            size="lg" 
-            className="text-lg px-8 py-3 border-white text-white hover:bg-white hover:text-black hover:scale-105 transition-all duration-300"
-          >
-            Get Free Quote
           </Button>
         </div>
 

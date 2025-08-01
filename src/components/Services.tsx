@@ -131,13 +131,13 @@ export default function Services() {
   }, []);
 
   return (
-    <section id="services" className="py-20 bg-gray-50">
+    <section id="services" className="py-20 bg-plumbing-dark">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 animate-in slide-in-from-bottom-8 duration-1000">
+          <h2 className="text-4xl font-bold text-white mb-4 animate-in slide-in-from-bottom-8 duration-1000">
             Our Professional Services
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto animate-in fade-in-0 duration-1000 delay-300">
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto animate-in fade-in-0 duration-1000 delay-300">
             From emergency repairs to complete installations, we provide comprehensive 
             plumbing solutions for homes and businesses.
           </p>
